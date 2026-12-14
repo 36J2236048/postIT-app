@@ -11,7 +11,7 @@ const initialState = {
 //create save post thunk
 export const savePost = createAsyncThunk("posts/savePost", async (postData) => {
     try {
-        const response = await axios.post("http://localhost:3001/savePost", {
+        const response = await axios.post("https://postit-app-server-dxpf.onrender.com/savePost", {
             postMsg: postData.postMsg,
             email: postData.email,//postData comes from Post.js
         });
@@ -25,7 +25,7 @@ export const savePost = createAsyncThunk("posts/savePost", async (postData) => {
 //create getPosts thunk
 export const getPosts = createAsyncThunk("post/getPosts", async () => {
     try {
-        const response = await axios.get("http://localhost:3001/getPosts");
+        const response = await axios.get("https://postit-app-server-dxpf.onrender.com/getPosts");
         return response.data.posts;
     } catch (error) {
         console.log(error);
@@ -36,7 +36,7 @@ export const getPosts = createAsyncThunk("post/getPosts", async () => {
 export const deletePost = createAsyncThunk("posts/deletePost", async (postId) => {
   try {
   const response = await axios.delete(
-    `http://localhost:3001/deletePost/${postId}` //pass Id as a parameter to MongoDB //pass to server
+    `https://postit-app-server-dxpf.onrender.com/deletePost/${postId}` //pass Id as a parameter to MongoDB //pass to server
   );
 
   const post = response.data.post; // the deleted post returned by the API  //response comes from server
