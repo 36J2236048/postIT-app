@@ -19,7 +19,7 @@ export const registerUser = createAsyncThunk("users/registerUser",
             //the http is the path of the server.
             //we add by writing post with axios the values name, password and email.
             const response = await
-            axios.post("http://localhost:3001/registerUser",{
+            axios.post("https://postit-app-server-dxpf.onrender.com/registerUser",{
                 name:UsersData.name,
                 email:UsersData.email,
                 password:UsersData.password,
@@ -42,7 +42,7 @@ export const login = createAsyncThunk("users/login", async(userData)=>
 {
     try
     {
-        const response = await axios.post("http://localhost:3001/login", 
+        const response = await axios.post("https://postit-app-server-dxpf.onrender.com/login", 
             {
                 email:userData.email,
                 password:userData.password
@@ -65,7 +65,7 @@ export const logout = createAsyncThunk("/users/logout", async () =>
     {
         try {
             const response = await
-        axios.post ("http://localhost:3001/logout");
+        axios.post ("https://postit-app-server-dxpf.onrender.com/logout");
         } catch (error) {}
 });
 
@@ -77,7 +77,7 @@ export const updateUserProfile = createAsyncThunk(
         try {
             //send put request to the server to update the user profile
             const response = await axios.put(
-                `http://localhost:3001/updateUserProfile/${userData.email}`,
+                `https://postit-app-server-dxpf.onrender.com/updateUserProfile/${userData.email}`,
                 userData
             );
             
